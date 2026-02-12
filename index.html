@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+
+        }
+body{
+    position: relative;
+}
+        .nav-bar {
+            /* border: 2px solid red; */
+            background-color: black;
+            display: flex;
+            flex-direction: row;
+            color: white;
+            gap: 1.1rem;
+            position: sticky;
+            
+        }
+
+
+        img {
+            /* border: 2px solid; */
+            margin-top: 10px;
+        }
+
+        img:hover {
+            border: 2px solid white;
+        }
+
+        .container {
+            /* border: 2px solid blue; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container:hover {
+            border: 2px solid white;
+        }
+
+        .fa-location-dot {
+            /* border: 2px solid green; */
+            margin-top: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .fa-magnifying-glass {
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            background-color: orange;
+            color: black;
+            padding: 0.8rem;
+            padding-left: 20px;
+            padding-right: 25px;
+        }
+
+        .location {
+            /* border: 2px solid yellow; */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .small {
+            font-size: 13px;
+            color: rgb(179, 177, 177);
+        }
+
+        .big {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .all {
+            padding: 2px;
+            width: 3rem;
+        }
+
+        .search_bar {
+            /* border: 2px solid white;  */
+            display: flex;
+            padding: 0.4rem;
+            width: 58%
+        }
+
+        .searchAmazon {
+            width: 85vw;
+        }
+
+        .right_bar {
+            display: flex;
+            gap: 1.3rem
+        }
+
+        .sign {
+            /* border: 2px solid white; */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .ret_ord {
+            /* border: 1px solid white; */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .country {
+            display: flex;
+            /* border: 2px solid; */
+            align-items: center;
+
+        }
+
+        .cart {
+            /* border: 1px solid green; */
+            display: flex;
+            align-items: center;
+        }
+
+        .cart span {
+            font-size: 1rem;
+        }
+
+        .fa-cart-shopping {
+            font-size: 2rem;
+        }
+
+        .EN {
+            height: 35px;
+            background-color: black;
+            color: white;
+            font-weight: bolder;
+            /* border: 2px solid; */
+            margin-top: 10px;
+            border: none;
+        }
+
+        .EN:hover {
+            border: 2px solid white;
+        }
+
+        .white {
+            color: white;
+        }
+
+        div ul {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 1rem;
+            background-color: #232F3E;
+            color: white;
+            height: 2.2rem;
+        }
+
+        div ul li {
+            font-size: 0.89rem;
+            padding: 0.2rem;
+            font-weight: 200;
+
+        }
+
+        div ul li:hover {
+            border: 2px solid white;
+        }
+
+        .main1 {
+            background-image: url("background.jpg");
+            background-size: cover;
+            min-height: 70vh;
+            display: grid;
+            grid-template-areas:
+                "header header header header"
+                "boxA boxB boxC boxD";
+            position: relative;
+            gap: 15px;
+
+        }
+
+        .box1 {
+            grid-area: header;
+            width: 96vw;
+            height: 20%;
+            position: absolute;
+            margin-top: 15.7rem;
+            margin-left: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .boxA {
+            grid-area: boxA;
+            height: 35vh;
+            background-color: white;
+            margin-top: 15.7rem;
+            margin-left: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .boxB {
+            grid-area: boxB;
+            height: 35vh;
+            background-color: white;
+            margin-top: 15.7rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .boxC {
+            grid-area: boxC;
+            height: 35vh;
+            background-color: white;
+            margin-top: 15.7rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .boxD {
+            grid-area: boxD;
+            height: 35vh;
+            background-color: white;
+            margin-top: 15.7rem;
+            margin-right: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .images {
+            display: grid;
+            grid-template-columns: 10rem 10rem;
+            grid-template-rows: 7rem 7rem;
+        }
+
+
+        /* .main2 {
+            background-color: rgb(181, 102, 102);
+            height: 100vh;
+            direction: flex;
+            flex-direction: column;
+        }  */
+
+
+
+
+
+        /* .para{
+            height:4rem;
+            width:96%;
+            background-color: white;
+            position: absolute;
+            margin-top: 18%;
+            margin-left:2% ;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }   
+          /* .main{
+             border: 2px solid green; 
+             background-image: url("background.jpg"); 
+             height: 650px;
+             background-size: cover;
+             background-position: center;
+             background-repeat: no-repeat;   
+             position: relative;
+         } */
+        /* .first_box{
+            display: flex;
+            flex-direction: row;
+            position: absolute;
+            margin-top: 23%;
+            margin-left: 2%;
+            gap:10px;
+        } */
+
+        /* .box{
+            height:380px;
+            width:350px;
+            background-color: white; }*/
+
+        /* .main2{
+            background-color: rgb(212, 208, 208);
+            height: 100vh;
+            width: 100%;
+            position:relative;
+        }
+        .long_bar{
+            height:20vh;
+            width:90vw;
+            background-color: white;
+            position: absolute;
+            margin-top: 2rem;
+        } */
+        /* .first_box{
+            display: flex;
+            flex-direction: row;
+            position: absolute;
+            margin-top: 23%;
+            margin-left: 2%;
+            gap:10px;
+        } */
+        /* .box{
+            height:380px;
+            width:350px;
+            background-color: white; }*/
+    </style>
+</head>
+
+<body>
+    <header class="nav-bar">
+        <img src="logo.jpg" height="50px" style="margin-left: 20px;">
+
+        <div class="container">
+            <i class="fa-solid fa-location-dot" style="color: white;"></i>
+            <div class="location">
+                <span class="small">Deliver to</span>
+                <span class="big">India</span>
+            </div>
+        </div>
+
+        <div class="search_bar">
+            <select class="all">
+                <option>All</option>
+                <option>Art and Crafts</option>
+                <option>Automotive</option>
+                <option>Baby</option>
+                <option>Beauty & Personal Care</option>
+                <option>Books</option>
+                <option>Boys's Fashion</option>
+                <option>Computers</option>
+                <option>Deals</option>
+                <option>Digital Music</option>
+                <option>Electronics</option>
+                <option>Girls's Fashion</option>
+                <option>Health & Household</option>
+                <option>Home & Kitchen</option>
+                <option>Industrial & Scientific</option>
+            </select>
+            <input type="text" placeholder="Search Amazon" class="searchAmazon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div class="right_bar">
+
+            <div class="country">
+                <img src="india2.webp" height="20px">
+                <select class="EN">
+                    <option>EN</option>
+                </select>
+            </div>
+
+            <div class="sign">
+                <span class="small white">Hello,sign in</span>
+                <span class="big">Accounts&Lists</span>
+            </div>
+
+            <div class="ret_ord">
+                <span class="small white">Returns</span>
+                <span class="big">&Orders</span>
+
+            </div>
+
+            <div class="cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="big">Cart</span>
+
+            </div>
+
+        </div>
+    </header>
+
+    <section>
+        <div>
+            <ul>
+                <li><i class="fa-solid fa-bars" style="margin-left: 10px;"></i>All</li>
+                <li>Today's Deal</li>
+                <li>Prime Video</li>
+                <li>Registry</li>
+                <li>Gift Cards</li>
+                <li>Customer Service</li>
+                <li>Sell</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="content">
+
+        <div class="main1">
+            <div class="box1">You are on amazon.com. You can also shop on Amazon India for millions of products with
+                fast local delivery.<a href="#"> Click here to go to amazon.in</a>
+            </div>
+
+
+            <div class="boxA">
+                <h2>Get your game on</h2>
+                <img src="Big.jpg" height="200px">
+                <a href="#">Shop gaming</a>
+
+            </div>
+
+            <div class="boxB">
+                <h2>Shop for your home essentials</h2>
+                <div class="images">
+                    <img src="img1.jpg" height="100px">
+                    <img src="img2.jpg" height="100px">
+                    <img src="img3.jpg" height="100px">
+                    <img src="img4.jpg" height="100px">
+                </div>
+                <a href="#">Discover more in home</a>
+            </div>
+
+            <div class="boxC">
+                <h2>New home arrivals under $50</h2>
+                <div class="images">
+                    <img src="img5.jpg" height="100px">
+                    <img src="img4.jpg" height="100px">
+                    <img src="img3.jpg" height="100px">
+                    <img src="img4.jpg" height="100px">
+
+                </div>
+                <a href="#">Shop from latest from Home</a>
+            </div>
+
+            <div class="boxD">
+                <h2>Shop Fashion for less</h2>
+                <div class="images">
+                    <img src="img1.jpg" height="100px">
+                    <img src="img2.jpg" height="100px">
+                    <img src="img3.jpg" height="100px">
+                    <img src="img4.jpg" height="100px">
+                </div>
+                <a href="#">Shop all Deals</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container_2">
+        <div class="box3">
+            <h2>Best Sellers in Home & Kitchen</h2>
+        </div>
+
+        <div class="box3" style="margin-top: 1rem;">
+            <h2>Best Sellers in Clothing, Shoes & Jewelry</h2>
+        </div>
+
+    </section>
+
+    <section class="container_3">
+        <div class="box_A com">
+            <h2>Get your game on</h2>
+            <img src="Big.jpg" height="200px">
+            <a href="#">Shop gaming</a>
+
+        </div>
+
+        <div class="box_B com">
+            <h2>Shop for your home essentials</h2>
+            <div class="images">
+                <img src="img1.jpg" height="100px">
+                <img src="img2.jpg" height="100px">
+                <img src="img3.jpg" height="100px">
+                <img src="img4.jpg" height="100px">
+            </div>
+            <a href="#">Discover more in home</a>
+        </div>
+
+        <div class="box_C com">
+            <h2>New home arrivals under $50</h2>
+            <div class="images">
+                <img src="img5.jpg" height="100px">
+                <img src="img4.jpg" height="100px">
+                <img src="img3.jpg" height="100px">
+                <img src="img4.jpg" height="100px">
+
+            </div>
+            <a href="#">Shop from latest from Home</a>
+        </div>
+
+        <div class="box_D com">
+            <h2>Shop Fashion for less</h2>
+            <div class="images">
+                <img src="img1.jpg" height="100px">
+                <img src="img2.jpg" height="100px">
+                <img src="img3.jpg" height="100px">
+                <img src="img4.jpg" height="100px">
+            </div>
+            <a href="#">Shop all Deals</a>
+        </div>
+    </section>
+    <footer>
+        <div class="footer1"> Back to Top</div>
+
+        <div class="footer2">
+
+            <div class="bottom">
+
+                <ul>
+                    <h4>Get to Know Us</h4>
+                    <li> Careers</li>
+                    <li>Blog</li>
+                    <li>About Amazon</li>
+                    <li>Investor Relations</li>
+                    <li>Amazon Devices</li>
+                    <li>Amazon Science</li>
+                </ul>
+
+            </div>
+
+            <div class="bottom">
+
+                <ul>
+                    <h4>Make Money with Us</h4>
+                    <li> Sell products on Amazon</li>
+                    <li> Sell on Amazon Business</li>
+                    <li> Sell apps on Amazon</li>
+                    <li> Become an Affiliate</li>
+                    <li> Advertise Your Products</li>
+                    <li> Self-Publish with Us</li>
+                    <li> Host an Amazon Hub</li>
+                    <li> ›See More Make Money with Us</li>
+                </ul>
+
+
+            </div>
+
+            <div class="bottom">
+                <ul>
+                    <h4>Amazon Payment Products</h4>
+                    <li> Amazon Business Card</li>
+                    <li> Shop with Points</li>
+                    <li> Reload Your Balance</li>
+                    <li> Amazon Currency Converter</li>
+                </ul>
+
+
+            </div>
+
+            <div class="bottom">
+                <ul>
+                    <h4>Let Us Help You</h4>
+                    <li> Amazon and COVID-19</li>
+                    <li> Your Account</li>
+                    <li> Your Orders</li>
+                    <li> Shipping Rates & Policies</li>
+                    <li> Returns & Replacements</li>
+                    <li> Manage Your Content and Devices</li>
+                    <li> Help</li>
+                </ul>
+
+
+            </div>
+        </div>
+
+        <div class="footer3">
+            <img src="logo.jpg" height="50px">
+            <button><i class="fa-solid fa-globe"></i>English</button>
+            <button><i class="fa-solid fa-indian-rupee-sign"></i>INR - Indian Ruppee</button>
+            <button><i class="fa-solid fa-flag-usa"></i>United States</button>
+        </div>
+
+        <div class="footer4">
+            <div>
+
+            </div>
+
+            <a href="#">
+                <h5>Amazon Music</h5>
+                <span class="size">Stream millions
+                    of songs</span>
+            </a>
+            <a href="#">
+                <h5>Amazon Ads</h5>
+                <span class="size">Reach customers
+                    wherever they
+                    spend their time</span>
+            </a>
+            <a href="#">
+                <h5>6pm</h5>
+                <span class="size">Score deals
+                    on fashion brands</span>
+            </a>
+            <a href="#">
+                <h5>AbeBooks</h5>
+                <span class="size">Books, art
+                    & collectibles</span>
+            </a>
+            <a href="#">
+                <h5>ACX</h5>
+                <span class="size">
+                    Audiobook Publishing
+                    Made Easy</span>
+            </a>
+            <a href="#">
+                <h5>Sell on Amazon</h5>
+                <span class="size">Start a Selling Account</span>
+            </a>
+            <a href="#">
+                <h5>Veeqo</h5>
+                <span class="size">Shipping Software
+                    Inventory Management</span>
+            </a>
+
+            <div></div>
+            <div></div>
+            <a href="#">
+                <h5>Sell on Amazon</h5>
+                <span class="size">Everything For
+                    Your Business</span>
+            </a>
+            <a href="#">
+                <h5>Amazon Business</h5>
+                <span class="size">Ship Orders
+                    Internationally</span>
+            </a>
+            <a href="#">
+                <h5>AmazonGlobal</h5>
+                <span class="size">Scalable Cloud
+                    Computing Services</span>
+            </a>
+            <a href="#">
+                <h5>Amazon Web Services</h5>
+                <span class="size">Listen to Books & Original
+                    Audio Performances</span>
+            </a>
+            <a href="#">
+                <h5>Audible</h5>
+                <span class="size">Find Movie
+                    Box Office Data</span>
+            </a>
+            <a href="#">
+                <h5>Box Office Mojo</h5>
+                <span class="size">Book reviews
+                    & recommendations</span>
+            </a>
+            <a href="#">
+                <h5>Goodreads</h5>
+                <span class="size">Movies, TV
+                    & Celebrities</span>
+            </a>
+            <div></div>
+            <div></div>
+            <a href="#">
+                <h5>Amazon Music</h5>
+                <span class="size">Get Info Entertainment
+                    Professionals Need</span>
+            </a>
+            <a href="#">
+                <h5>Amazon Music</h5>
+                <span class="size">Indie Digital & Print Publishing
+                    Made Easy</span>
+            </a>
+            <a href="#">
+                <h5>Amazon Music</h5>
+                <span class="size">Video Distribution
+                    Made Easy</span>
+            </a>
+            <a href="#">
+                <h5>Amazon Music</h5>
+                <span class="size">Designer
+                    Fashion Brands</span>
+            </a>
+            <a href="#">
+                <h5>Amazon Music</h5>
+                <span class="size">Deals and
+                    Shenanigans</span>
+            </a>
+            <a href="#">
+                <h5>Amazon Music</h5>
+                <span class="size">Shoes &
+                    Clothing</span>
+            </a>
+            <a href="#">
+                <h5>Amazon Music</h5>
+                <span class="size">Smart Home
+                    Security Systems</span>
+            </a>
+            <div></div>
+            <div></div>
+            <a href="#">
+                <h5>Amazon Music</h5>
+                <span class="size">Stream 4K Video
+                    in Every Room</span>
+            </a>
+            <a href="#">
+                <h5>Amazon Music</h5>
+                <span class="size">Smart Security
+                    for Every Home</span>
+            </a>
+            <a href="#">
+                <h5>Amazon Music</h5>
+                <span class="size">Real-Time Crime
+                    & Safety Alerts</span>
+            </a>
+            <a href="#">
+                <h5>Amazon Music</h5>
+                <span class="size">Top subscription boxes right to your door</span>
+            </a>
+            <a href="#">
+                <h5>Amazon Music</h5>
+                <span class="size">Pharmacy Simplified</span>
+            </a>
+
+
+        </div>
+
+        <div class="footer5">
+            <div class="innerFooter5">
+                <a href="#">Conditions of Use</a>
+                <a href="#">Privacy Notice</a>
+                <a href="#">Consumer Health Data Privacy Disclosure</a>
+                <a href="#">Your Ads Privacy Choices</a>
+            </div>
+            <div>
+                <a href="#">&copy 1996-2026,Amazon.com, Inc or its affiliates</a>
+
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- <section class="main1">
+        <div></div>
+
+    </section>
+    <section class="main2">
+
+    </section> -->
+
+    <!-- <section class="main">
+        <div class="para">You are on amazon.com. You can also shop on Amazon India for millions of products with fast local delivery.<a href="#">Click here to go to amazon.in</a> </div> 
+     <section class="first_box">
+        <div class="box"><h2>Get your game on</h2></div>
+        <div class="box"><h2>Shop for your home essentials</h2></div>
+        <div class="box"><h2>New home arrivals under $50</h2></div>
+        <div class="box"><h2>Shop Fashion for less</h2></div>
+    </section>
+    </section>
+
+    <section class="main2">
+        <div class="long_bar"></div>
+        <div class="long_bar"></div>
+
+    </section> -->
+
+
+
+</body>
+
+</html>
